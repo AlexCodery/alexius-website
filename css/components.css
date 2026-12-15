@@ -404,6 +404,104 @@
   flex-shrink: 0;
 }
 
+/* About Page — Dedicated Biography & Exploration Layout */
+.about-hero {
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-8) var(--space-8);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(155deg, var(--bg-surface) 35%, var(--bg-canopy) 100%);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-surface);
+}
+
+.about-hero-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.about-lead {
+  font-size: clamp(1.0625rem, 1.6vw, 1.1875rem);
+  line-height: 1.7;
+  color: var(--text-muted);
+  max-width: 62ch;
+}
+
+.edu-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+.edu-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-soft);
+}
+
+.edu-card--current {
+  background: linear-gradient(165deg, var(--bg-surface) 50%, var(--bg-canopy) 100%);
+}
+
+.edu-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.edu-note {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.explore-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-soft);
+}
+
+.explore-panel p {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.approach-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-8);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-soft);
+}
+
+.approach-body {
+  color: var(--text-muted);
+  font-size: var(--text-base);
+  max-width: 64ch;
+}
+
 /* Footer */
 .site-footer {
   padding-top: var(--space-6);
@@ -437,7 +535,9 @@
 @media (max-width: 860px) {
   .hero-grid,
   .projects-grid,
-  .explore-layout {
+  .explore-layout,
+  .edu-grid,
+  .explore-grid {
     grid-template-columns: 1fr;
   }
 
@@ -462,7 +562,11 @@
   .hero-card,
   .project-card,
   .explore-band,
-  .connect-card {
+  .connect-card,
+  .about-hero,
+  .edu-card,
+  .explore-panel,
+  .approach-card {
     padding: var(--space-5);
     border-radius: var(--radius-md);
   }

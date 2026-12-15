@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Alexius</title>
+  <meta name="description" content="About Alexius — Universitas Ciputra student, SMAK Frateran graduate, exploring programming, Android apps, web infrastructure, and graphic design." />
+  <meta property="og:title" content="About — Alexius" />
+  <meta property="og:description" content="About Alexius — student exploring programming, Android app development, web infrastructure, and graphic design." />
+  <meta property="og:type" content="website" />
+  <!-- [TODO: Add og:image once a 1200x630 Open Graph preview image is supplied] -->
+  <!-- Favicon will be added in Phase 4 from the supplied Frieren chibi asset -->
+
+  <link rel="preload" href="fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/plus-jakarta-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="nav-shell">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>Alexius</span>
+        </a>
+        <nav aria-label="Primary">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="index.html">Home</a></li>
+            <li><a class="nav-link" href="about.html" aria-current="page">About</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page-main">
+    <section class="container" aria-labelledby="about-heading">
+      <div class="about-hero">
+        <svg class="hero-botanical" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+          <path d="M180 20C112 24 54 68 28 142C22 159 18 176 16 192" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M180 20C174 88 134 144 64 166C48 171 32 174 16 175" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <path d="M132 58C104 66 80 86 64 114" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M150 96C124 102 100 116 82 138" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+        <div class="about-hero-inner">
+          <span class="hero-kicker">About me</span>
+          <h1 id="about-heading">Curious about how things work, and how they look.</h1>
+          <p class="about-lead">
+            I&apos;m Alexius, a student at Universitas Ciputra with an interest in programming, technology, graphic design, and digital creativity. I like understanding how systems fit together under the hood and turning ideas into practical things I can actually use.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" aria-labelledby="education-heading">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Education</span>
+          <h2 id="education-heading">Where I&apos;ve studied</h2>
+        </div>
+      </div>
+
+      <div class="edu-grid">
+        <article class="edu-card edu-card--current">
+          <div class="edu-top">
+            <h3>Universitas Ciputra</h3>
+            <span class="pill-tag">Current</span>
+          </div>
+          <p class="edu-note">Currently studying as a university student while exploring software development, infrastructure, and visual design.</p>
+        </article>
+
+        <article class="edu-card">
+          <div class="edu-top">
+            <h3>SMAK Frateran</h3>
+            <span class="pill-tag">High school</span>
+          </div>
+          <p class="edu-note">Graduated from SMAK Frateran before continuing my studies at Universitas Ciputra.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="container" aria-labelledby="explore-heading">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">What I explore</span>
+          <h2 id="explore-heading">Technology &amp; design</h2>
+          <p class="section-subtitle">Two sides of digital work that keep me curious—building working systems and shaping clear visuals.</p>
+        </div>
+      </div>
+
+      <div class="explore-grid">
+        <article class="explore-panel">
+          <h3>Technology</h3>
+          <p>
+            On the technical side, I&apos;ve spent time exploring Java, web development, Android app development, and the deployment side of the web—working with DNS, domains, and hosting so projects can live online cleanly.
+          </p>
+          <ul class="topic-cluster" aria-label="Technical topics explored">
+            <li class="topic-pill">Java</li>
+            <li class="topic-pill">Web development</li>
+            <li class="topic-pill">Android apps</li>
+            <li class="topic-pill">DNS, hosting &amp; domains</li>
+          </ul>
+        </article>
+
+        <article class="explore-panel">
+          <h3>Design</h3>
+          <p>
+            Alongside code, I enjoy graphic design and poster composition—paying attention to spacing, hierarchy, color restraint, and visual balance so something feels intentional rather than just functional.
+          </p>
+          <ul class="topic-cluster" aria-label="Design topics explored">
+            <li class="topic-pill">Graphic design</li>
+            <li class="topic-pill">Poster composition</li>
+            <li class="topic-pill">Digital creativity</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="container" aria-labelledby="about-projects-heading">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Personal projects</span>
+          <h2 id="about-projects-heading">Ongoing explorations</h2>
+          <p class="section-subtitle">Personal builds I work on to learn, test ideas, and practice my craft.</p>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card project-card--featured">
+          <div>
+            <div class="project-top">
+              <h3>Sonora</h3>
+              <span class="pill-tag">Android</span>
+            </div>
+            <p class="project-desc">
+              A personal Android music app I&apos;m building as a hands-on exploration in Android app development.
+            </p>
+            <p class="todo-note">
+              [TODO: Add Sonora details — key features, what you are exploring with it, link, and optional screenshot.]
+            </p>
+          </div>
+          <div class="project-meta">
+            <span>Personal project</span>
+            <span aria-hidden="true">&middot;</span>
+            <span>Android music app</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="project-top">
+              <h3>This Website</h3>
+              <span class="pill-tag">Static Web</span>
+            </div>
+            <p class="project-desc">
+              A personal site put together with plain HTML, CSS, and vanilla JavaScript—no frameworks or build tools, keeping deployment simple and static.
+            </p>
+          </div>
+          <div class="project-meta">
+            <span>Personal project</span>
+            <span aria-hidden="true">&middot;</span>
+            <span>HTML &middot; CSS &middot; Static hosting</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="container" aria-labelledby="approach-heading">
+      <div class="approach-card">
+        <span class="section-eyebrow">How I learn &amp; work</span>
+        <h2 id="approach-heading">Experiment, build, refine</h2>
+        <p class="approach-body">
+          I learn best by experimenting and building practical things—trying an idea out, seeing where it breaks, adjusting the details, and making each version a little clearer and better than the last.
+        </p>
+      </div>
+    </section>
+
+    <section class="container" aria-labelledby="links-heading">
+      <div class="connect-card">
+        <div class="connect-intro">
+          <span class="section-eyebrow">Links</span>
+          <h2 id="links-heading">Find me elsewhere</h2>
+        </div>
+
+        <div class="connect-actions">
+          <ul class="social-row" aria-label="Social links">
+            <li>
+              <a
+                class="social-link"
+                href="https://www.instagram.com/mang_alek911/"
+                target="_blank"
+                rel="noopener"
+                aria-label="Instagram"
+              >
+                <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect>
+                  <circle cx="12" cy="12" r="4.2"></circle>
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+                </svg>
+                <span>Instagram</span>
+              </a>
+            </li>
+            <li>
+              <a
+                class="social-link"
+                href="https://github.com/AlexCodery"
+                target="_blank"
+                rel="noopener"
+                aria-label="GitHub"
+              >
+                <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.59 2 12.253c0 4.53 2.865 8.373 6.839 9.728.5.095.683-.222.683-.494 0-.244-.009-.89-.014-1.747-2.782.619-3.369-1.374-3.369-1.374-.455-1.183-1.11-1.498-1.11-1.498-.908-.636.069-.623.069-.623 1.004.072 1.532 1.057 1.532 1.057.892 1.566 2.341 1.114 2.91.852.091-.663.35-1.114.636-1.371-2.221-.259-4.555-1.138-4.555-5.066 0-1.119.39-2.033 1.029-2.75-.103-.259-.446-1.302.098-2.714 0 0 .84-.275 2.75 1.051A9.38 9.38 0 0 1 12 6.95c.85.004 1.705.118 2.504.345 1.909-1.326 2.748-1.051 2.748-1.051.546 1.412.203 2.455.1 2.714.64.717 1.028 1.631 1.028 2.75 0 3.938-2.338 4.804-4.566 5.058.359.317.679.942.679 1.898 0 1.37-.012 2.475-.012 2.812 0 .274.18.594.688.493C19.138 20.622 22 16.781 22 12.253 22 6.59 17.523 2 12 2Z" />
+                </svg>
+                <span>GitHub</span>
+              </a>
+            </li>
+          </ul>
+          <a class="btn btn-secondary" href="index.html">&larr; Back to Home</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span>Alexius</span>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="index.html">Home</a>
+          <a href="about.html" aria-current="page">About</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
