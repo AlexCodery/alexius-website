@@ -17,7 +17,7 @@ Guidelines for any AI coding agent or contributor working on `AlexCodery/alexius
 - **Interests:** Programming, technology, graphic design, digital creativity
 - **Explored:** Java, web development, Android app development, deployment & infrastructure (DNS, hosting, domains)
 - **Personal projects** *(frame as personal projects/explorations, never employment or client work)*:
-  - **Sonora** — personal Android music app (details currently marked `[TODO]` until supplied)
+  - **Sonora** — personal Android music app; the first app Alexius wanted to create, built purely as a fun personal project with no benefits attached
   - **This website** — static personal site without frameworks or build tools
 - **Design:** Graphic design and poster composition
 - **Way of working:** Learns by experimenting and building practical things
