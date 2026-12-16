@@ -1,0 +1,15 @@
+{
+  "name": "Alexius",
+  "short_name": "Alexius",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#F4F6F1",
+  "theme_color": "#1B4332",
+  "icons": [
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
