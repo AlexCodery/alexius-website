@@ -72,7 +72,54 @@
 
 .nav-link[aria-current="page"] {
   background-color: var(--green-primary);
-  color: var(--bg-surface);
+  color: var(--on-primary);
+}
+
+/* Theme & Effects Pill Toggles */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px var(--space-3);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--green-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--green-mid);
+  background-color: var(--bg-canopy);
+}
+
+.theme-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.theme-icon--sun {
+  display: none;
+}
+
+.theme-icon--moon {
+  display: block;
+}
+
+html[data-theme="dark"] .theme-icon--sun {
+  display: block;
+}
+
+html[data-theme="dark"] .theme-icon--moon {
+  display: none;
 }
 
 /* Effects On/Off Pill Toggle */
@@ -174,7 +221,7 @@
 
 .btn-primary {
   background-color: var(--green-primary);
-  color: var(--bg-surface);
+  color: var(--on-primary);
   box-shadow: var(--shadow-soft);
 }
 
@@ -272,8 +319,8 @@
   gap: 2px;
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-md);
-  background-color: rgba(251, 252, 249, 0.86);
-  border: 1px solid rgba(211, 223, 209, 0.9);
+  background-color: var(--snapshot-bg);
+  border: 1px solid var(--snapshot-border);
 }
 
 .snapshot-item dt {
@@ -447,7 +494,7 @@
 .social-link:hover {
   background-color: var(--green-primary);
   border-color: var(--green-primary);
-  color: var(--bg-surface);
+  color: var(--on-primary);
 }
 
 .social-icon {
@@ -639,7 +686,7 @@
   }
 }
 
-@media (max-width: 440px) {
+@media (max-width: 580px) {
   .nav-shell {
     flex-wrap: wrap;
     border-radius: var(--radius-lg);
@@ -648,12 +695,13 @@
 
   .nav-controls {
     width: 100%;
+    flex-wrap: wrap;
     justify-content: space-between;
   }
 }
 
 /* ==========================================================================
-   Phase 5 — Subtle Reveal, Crosshair Cursor & Click Shot Effect
+   Phase 5+ — Subtle Reveal, CS:GO Crosshair & Iconic Hitmarker
    ========================================================================== */
 
 .btn,
@@ -674,20 +722,20 @@ html.js-reveal-ready[data-effects="on"] [data-reveal].is-revealed {
   transform: translateY(0);
 }
 
-/* Custom Crosshair Cursor (desktop fine pointer only) */
+/* CS:GO Classic Outlined Crosshair (desktop fine pointer only) */
 .fx-cursor {
   position: fixed;
   top: 0;
   left: 0;
-  width: 28px;
-  height: 28px;
-  margin-left: -14px;
-  margin-top: -14px;
+  width: 32px;
+  height: 32px;
+  margin-left: -16px;
+  margin-top: -16px;
   pointer-events: none;
   z-index: 9999;
   opacity: 0;
   will-change: transform;
-  transition: opacity 120ms ease;
+  transition: opacity 100ms ease;
 }
 
 .fx-cursor.is-visible {
@@ -699,160 +747,92 @@ html.js-reveal-ready[data-effects="on"] [data-reveal].is-revealed {
   height: 100%;
   overflow: visible;
   transform-origin: center;
-  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 90ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.fx-cursor-ring {
-  stroke: var(--green-primary);
-  stroke-width: 1.5;
-  fill: none;
-  opacity: 0.72;
-  transition: stroke 140ms ease, stroke-width 140ms ease, opacity 140ms ease;
+.fx-cs-bar {
+  fill: var(--crosshair-fill);
+  stroke: var(--crosshair-outline);
+  stroke-width: 1;
+  paint-order: stroke fill;
+  transition: transform 90ms cubic-bezier(0.22, 1, 0.36, 1), fill 120ms ease;
 }
 
-.fx-cursor-halo {
-  stroke: rgba(251, 252, 249, 0.75);
-  stroke-width: 3;
-  fill: none;
+.fx-cs-dot {
+  fill: var(--crosshair-fill);
+  stroke: var(--crosshair-outline);
+  stroke-width: 0.9;
+  paint-order: stroke fill;
 }
 
-.fx-cursor-ticks {
-  stroke: var(--green-primary);
-  stroke-width: 1.65;
-  stroke-linecap: round;
-  transition: stroke 140ms ease;
-}
-
-.fx-cursor-ticks-halo {
-  stroke: rgba(251, 252, 249, 0.85);
-  stroke-width: 3.4;
-  stroke-linecap: round;
-}
-
-.fx-cursor-dot {
+/* Subtle spread on interactive hover so clickable elements are obvious */
+.fx-cursor.is-interactive .fx-cs-bar {
   fill: var(--accent-sun);
-  transition: transform 140ms ease, fill 140ms ease;
-  transform-origin: 14px 14px;
 }
 
-.fx-cursor.is-interactive .fx-cursor-svg {
-  transform: scale(1.28);
-}
+.fx-cursor.is-interactive .fx-cs-bar--t { transform: translateY(-2px); }
+.fx-cursor.is-interactive .fx-cs-bar--b { transform: translateY(2px); }
+.fx-cursor.is-interactive .fx-cs-bar--l { transform: translateX(-2px); }
+.fx-cursor.is-interactive .fx-cs-bar--r { transform: translateX(2px); }
 
-.fx-cursor.is-interactive .fx-cursor-ring {
-  stroke: var(--green-mid);
-  stroke-width: 1.85;
-  opacity: 1;
-}
+/* Recoil kick on shot */
+.fx-cursor.is-pressed .fx-cs-bar--t { transform: translateY(-5px); }
+.fx-cursor.is-pressed .fx-cs-bar--b { transform: translateY(5px); }
+.fx-cursor.is-pressed .fx-cs-bar--l { transform: translateX(-5px); }
+.fx-cursor.is-pressed .fx-cs-bar--r { transform: translateX(5px); }
 
-.fx-cursor.is-interactive .fx-cursor-ticks {
-  stroke: var(--green-mid);
-}
-
-.fx-cursor.is-interactive .fx-cursor-dot {
-  transform: scale(1.25);
-}
-
-.fx-cursor.is-pressed .fx-cursor-svg {
-  transform: scale(0.86);
-}
-
-/* Click Shot Impact Effect (<= 300ms, pointer-events: none) */
-.fx-shot {
+/* Iconic FPS Hitmarker (X burst, <= 240ms, pointer-events: none) */
+.fx-hitmarker {
   position: fixed;
   top: 0;
   left: 0;
-  width: 0;
-  height: 0;
+  width: 34px;
+  height: 34px;
+  margin-left: -17px;
+  margin-top: -17px;
   pointer-events: none;
   z-index: 9998;
+  animation: fx-hitmarker-pop 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.fx-shot-ring {
-  position: absolute;
-  left: -18px;
-  top: -18px;
-  width: 36px;
-  height: 36px;
-  border-radius: 999px;
-  border: 2px solid var(--green-mid);
-  box-shadow: 0 0 0 1px rgba(251, 252, 249, 0.65);
-  animation: fx-shot-ring 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.fx-hitmarker-line {
+  stroke: var(--hitmarker-fill);
+  stroke-width: 2.2;
+  stroke-linecap: square;
 }
 
-.fx-shot-flash {
-  position: absolute;
-  left: -5px;
-  top: -5px;
-  width: 10px;
-  height: 10px;
-  border-radius: 999px;
-  background-color: var(--accent-sun);
-  animation: fx-shot-flash 160ms ease-out forwards;
+.fx-hitmarker-outline {
+  stroke: var(--crosshair-outline);
+  stroke-width: 4.2;
+  stroke-linecap: square;
 }
 
-.fx-shot-spark {
-  position: absolute;
-  left: -1px;
-  top: -1px;
-  width: 2px;
-  height: 8px;
-  border-radius: 2px;
-  background-color: var(--green-primary);
-  transform-origin: center bottom;
-  animation: fx-shot-spark 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.fx-shot-spark--n { --spark-rot: 0deg; }
-.fx-shot-spark--e { --spark-rot: 90deg; }
-.fx-shot-spark--s { --spark-rot: 180deg; }
-.fx-shot-spark--w { --spark-rot: 270deg; }
-
-@keyframes fx-shot-ring {
+@keyframes fx-hitmarker-pop {
   0% {
-    opacity: 0.9;
-    transform: scale(0.28);
+    opacity: 1;
+    transform: translate3d(var(--hx, 0px), var(--hy, 0px), 0) scale(0.72);
+  }
+  30% {
+    opacity: 1;
+    transform: translate3d(var(--hx, 0px), var(--hy, 0px), 0) scale(1.12);
   }
   100% {
     opacity: 0;
-    transform: scale(1.25);
-  }
-}
-
-@keyframes fx-shot-flash {
-  0% {
-    opacity: 0.95;
-    transform: scale(0.5);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.5);
-  }
-}
-
-@keyframes fx-shot-spark {
-  0% {
-    opacity: 0.95;
-    transform: rotate(var(--spark-rot)) translateY(-5px) scaleY(0.7);
-  }
-  100% {
-    opacity: 0;
-    transform: rotate(var(--spark-rot)) translateY(-20px) scaleY(0.35);
+    transform: translate3d(var(--hx, 0px), var(--hy, 0px), 0) scale(1.38);
   }
 }
 
 /* Reduced Motion & Effects Off Overrides */
 @media (prefers-reduced-motion: reduce) {
   .nav-link,
+  .theme-toggle,
   .effects-toggle,
   .effects-dot,
   .btn,
   .social-link,
   .fx-cursor,
   .fx-cursor-svg,
-  .fx-cursor-ring,
-  .fx-cursor-ticks,
-  .fx-cursor-dot {
+  .fx-cs-bar {
     transition: none !important;
   }
 
@@ -862,7 +842,7 @@ html.js-reveal-ready[data-effects="on"] [data-reveal].is-revealed {
     transition: none !important;
   }
 
-  .fx-shot {
+  .fx-hitmarker {
     display: none !important;
   }
 }

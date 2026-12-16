@@ -13,9 +13,43 @@ html {
   color-scheme: light;
 }
 
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html[data-effects="on"] {
     scroll-behavior: smooth;
+  }
+
+  /* 0.6s theme transition across all themed surfaces */
+  html.theme-transitioning,
+  html.theme-transitioning body,
+  html.theme-transitioning header,
+  html.theme-transitioning main,
+  html.theme-transitioning footer,
+  html.theme-transitioning section,
+  html.theme-transitioning article,
+  html.theme-transitioning aside,
+  html.theme-transitioning div,
+  html.theme-transitioning a,
+  html.theme-transitioning button,
+  html.theme-transitioning span,
+  html.theme-transitioning p,
+  html.theme-transitioning h1,
+  html.theme-transitioning h2,
+  html.theme-transitioning h3,
+  html.theme-transitioning li,
+  html.theme-transitioning dt,
+  html.theme-transitioning dd,
+  html.theme-transitioning svg {
+    transition:
+      background-color 0.6s ease,
+      color 0.6s ease,
+      border-color 0.6s ease,
+      box-shadow 0.6s ease,
+      fill 0.6s ease,
+      stroke 0.6s ease !important;
   }
 }
 
@@ -29,8 +63,8 @@ body {
   min-height: 100vh;
   background-color: var(--bg-canvas);
   background-image:
-    radial-gradient(ellipse 68% 42% at 14% 0%, rgba(182, 139, 58, 0.11), transparent 68%),
-    radial-gradient(ellipse 62% 48% at 88% 8%, rgba(45, 106, 79, 0.09), transparent 72%);
+    radial-gradient(ellipse 68% 42% at 14% 0%, var(--glow-sun), transparent 68%),
+    radial-gradient(ellipse 62% 48% at 88% 8%, var(--glow-canopy), transparent 72%);
   background-repeat: no-repeat;
   color: var(--text-primary);
   font-family: var(--font-body);
@@ -107,7 +141,7 @@ p {
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-pill);
   background-color: var(--green-primary);
-  color: var(--bg-surface);
+  color: var(--on-primary);
   font-size: var(--text-sm);
   font-weight: 600;
 }
