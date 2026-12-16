@@ -24,6 +24,9 @@
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/components.css" />
+
+  <script defer src="js/main.js"></script>
+  <script defer src="js/cursor.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -35,12 +38,18 @@
           <span class="brand-mark" aria-hidden="true"></span>
           <span>Alexius</span>
         </a>
-        <nav aria-label="Primary">
-          <ul class="nav-list">
-            <li><a class="nav-link" href="index.html">Home</a></li>
-            <li><a class="nav-link" href="about.html" aria-current="page">About</a></li>
-          </ul>
-        </nav>
+        <div class="nav-controls">
+          <nav aria-label="Primary">
+            <ul class="nav-list">
+              <li><a class="nav-link" href="index.html">Home</a></li>
+              <li><a class="nav-link" href="about.html" aria-current="page">About</a></li>
+            </ul>
+          </nav>
+          <button type="button" class="effects-toggle" data-effects-toggle aria-pressed="true">
+            <span class="effects-dot" aria-hidden="true"></span>
+            <span data-effects-label>Effects: On</span>
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -64,7 +73,7 @@
       </div>
     </section>
 
-    <section class="container" aria-labelledby="education-heading">
+    <section class="container" aria-labelledby="education-heading" data-reveal>
       <div class="section-header">
         <div>
           <span class="section-eyebrow">Education</span>
@@ -91,7 +100,7 @@
       </div>
     </section>
 
-    <section class="container" aria-labelledby="explore-heading">
+    <section class="container" aria-labelledby="explore-heading" data-reveal>
       <div class="section-header">
         <div>
           <span class="section-eyebrow">What I explore</span>
@@ -128,7 +137,7 @@
       </div>
     </section>
 
-    <section class="container" aria-labelledby="about-projects-heading">
+    <section class="container" aria-labelledby="about-projects-heading" data-reveal>
       <div class="section-header">
         <div>
           <span class="section-eyebrow">Personal projects</span>
@@ -177,7 +186,7 @@
       </div>
     </section>
 
-    <section class="container" aria-labelledby="approach-heading">
+    <section class="container" aria-labelledby="approach-heading" data-reveal>
       <div class="approach-card">
         <span class="section-eyebrow">How I learn &amp; work</span>
         <h2 id="approach-heading">Experiment, build, refine</h2>
@@ -187,7 +196,7 @@
       </div>
     </section>
 
-    <section class="container" aria-labelledby="links-heading">
+    <section class="container" aria-labelledby="links-heading" data-reveal>
       <div class="connect-card">
         <div class="connect-intro">
           <span class="section-eyebrow">Links</span>
