@@ -1,6 +1,6 @@
 # alexius-website
 
-Personal website for Alexius (**Michell Budiman**), built with plain HTML, CSS, and vanilla JavaScript—no frameworks, no build step.
+Personal website for Alexius (**Michell Budiman** on the Home hero, **Alexius** in the navbar), built with plain HTML, CSS, and vanilla JavaScript—no frameworks, no build step.
 
 ## Structure
 

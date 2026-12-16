@@ -11,7 +11,7 @@ Guidelines for any AI coding agent or contributor working on `AlexCodery/alexius
 
 ## Verified Identity & Content
 
-- **Name:** Alexius (header brand and Home hero `<h1>` display **Michell Budiman**)
+- **Name:** Alexius (navbar brand pill displays **Alexius**; Home hero `<h1>` displays **Michell Budiman**)
 - **Current education:** Student at Universitas Ciputra
 - **High school:** Graduated from SMAK Frateran
 - **Interests:** Programming, technology, graphic design, digital creativity
