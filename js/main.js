@@ -93,11 +93,25 @@
           }
         }
       },
-      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+      { threshold: 0.01, rootMargin: '0px 0px -12px 0px' }
     );
 
     for (var j = 0; j < items.length; j++) {
       observer.observe(items[j]);
+    }
+
+    if (reducedMotionQuery) {
+      var onMotionChange = function (e) {
+        if (e.matches) {
+          revealAllImmediately();
+          observer.disconnect();
+        }
+      };
+      if (typeof reducedMotionQuery.addEventListener === 'function') {
+        reducedMotionQuery.addEventListener('change', onMotionChange);
+      } else if (typeof reducedMotionQuery.addListener === 'function') {
+        reducedMotionQuery.addListener(onMotionChange);
+      }
     }
   }
 
